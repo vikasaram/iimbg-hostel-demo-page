@@ -1,0 +1,202 @@
+/* ==========================================================================
+   IIM Bodh Gaya — Hostel & Student Accommodation
+   Theme: Institutional navy + maroon accent, cream background, serif headings
+   ========================================================================== */
+
+:root{
+  --navy: #12274d;
+  --navy-dark: #0b1a35;
+  --maroon: #7a1f2b;
+  --gold: #c9a24b;
+  --cream: #faf7f0;
+  --paper: #ffffff;
+  --ink: #1c2230;
+  --ink-soft: #4a5266;
+  --border: #e5e0d3;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(18,39,77,0.10);
+  --font-head: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', Arial, sans-serif;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.6;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+.container{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:var(--navy);
+  border-bottom:3px solid var(--gold);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:14px;}
+.brand-mark{
+  font-family:var(--font-head);font-weight:800;font-size:1.5rem;
+  color:var(--gold);letter-spacing:1px;
+}
+.brand-mark span{color:#fff;}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;}
+.brand-hi{color:var(--gold);font-size:.72rem;}
+.brand-en{color:#fff;font-family:var(--font-head);font-size:1rem;font-weight:600;}
+.main-nav{display:flex;gap:28px;}
+.main-nav a{
+  color:#f1f0eb;text-decoration:none;font-size:.95rem;font-weight:500;
+  padding:6px 2px;border-bottom:2px solid transparent;transition:.2s;
+}
+.main-nav a:hover{border-color:var(--gold);color:var(--gold);}
+.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px;}
+.nav-toggle span{width:24px;height:2px;background:#fff;}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;min-height:88vh;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;color:#fff;text-align:center;
+}
+.hero-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg, rgba(11,26,53,.75) 0%, rgba(11,26,53,.55) 45%, rgba(11,26,53,.9) 100%);
+}
+.hero-content{position:relative;z-index:2;max-width:760px;padding:0 24px;}
+.hero-eyebrow{
+  text-transform:uppercase;letter-spacing:3px;font-size:.78rem;color:var(--gold);margin:0 0 14px;
+}
+.hero h1{
+  font-family:var(--font-head);font-size:clamp(2.2rem,5vw,3.6rem);margin:0 0 18px;font-weight:800;
+}
+.hero-sub{font-size:1.1rem;color:#e7e6df;margin:0 0 30px;}
+.btn-primary{
+  display:inline-block;background:var(--gold);color:var(--navy-dark);
+  padding:14px 32px;border-radius:999px;text-decoration:none;font-weight:700;
+  transition:.2s;
+}
+.btn-primary:hover{background:#e0bd68;transform:translateY(-2px);}
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  color:var(--gold);font-size:1.4rem;z-index:2;animation:bounce 1.8s infinite;
+}
+@keyframes bounce{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+
+/* ---------- Sections ---------- */
+.section{padding:84px 0;}
+.eyebrow{
+  display:inline-block;text-transform:uppercase;letter-spacing:2.5px;font-size:.75rem;
+  color:var(--maroon);font-weight:700;margin-bottom:10px;
+}
+.section h2{
+  font-family:var(--font-head);font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 18px;color:var(--navy);
+}
+.lead{max-width:760px;color:var(--ink-soft);font-size:1.05rem;margin:0 0 40px;}
+
+/* ---------- Overview stats ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.stat-card{
+  background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px 18px;text-align:center;box-shadow:var(--shadow);
+}
+.stat-num{display:block;font-family:var(--font-head);font-size:2rem;color:var(--maroon);font-weight:700;}
+.stat-label{display:block;margin-top:6px;color:var(--ink-soft);font-size:.9rem;}
+
+/* ---------- Hostel cards ---------- */
+.hostel-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px;
+}
+.hostel-card{
+  background:var(--paper);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--border);cursor:pointer;
+  transition:transform .25s, box-shadow .25s;text-align:left;
+}
+.hostel-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(18,39,77,.16);}
+.hostel-card .thumb{
+  position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--navy),var(--navy-dark));
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.hostel-card .thumb img{width:100%;height:100%;object-fit:cover;}
+.hostel-card .thumb .fallback-initial{
+  font-family:var(--font-head);font-size:2.4rem;color:var(--gold);opacity:.85;
+}
+.hostel-card .card-body{padding:18px 20px 22px;}
+.hostel-card h3{font-family:var(--font-head);margin:0 0 6px;color:var(--navy);font-size:1.15rem;}
+.hostel-card .tag{
+  display:inline-block;background:rgba(122,31,43,.08);color:var(--maroon);
+  font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  padding:3px 10px;border-radius:999px;margin-bottom:8px;
+}
+.hostel-card p{margin:0;color:var(--ink-soft);font-size:.92rem;}
+
+/* ---------- Amenities ---------- */
+.amenity-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;}
+.amenity{
+  background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px 20px;box-shadow:var(--shadow);
+}
+.amenity-icon{font-size:1.7rem;margin-bottom:10px;}
+.amenity h3{font-family:var(--font-head);font-size:1.05rem;margin:0 0 8px;color:var(--navy);}
+.amenity p{margin:0;color:var(--ink-soft);font-size:.9rem;}
+
+/* ---------- Gallery ---------- */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;
+  min-height:120px;
+}
+.gallery-grid img{
+  width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;cursor:pointer;
+  transition:transform .2s;border:1px solid var(--border);
+}
+.gallery-grid img:hover{transform:scale(1.03);}
+.gallery-placeholder{color:var(--ink-soft);font-style:italic;}
+
+/* ---------- Lightbox ---------- */
+.lightbox{
+  position:fixed;inset:0;background:rgba(11,26,53,.94);z-index:1000;
+  display:none;align-items:center;justify-content:center;
+}
+.lightbox.open{display:flex;}
+.lightbox-img{max-width:88vw;max-height:82vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.lightbox-close, .lightbox-nav{
+  position:absolute;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer;
+  line-height:1;padding:8px 14px;
+}
+.lightbox-close{top:18px;right:24px;font-size:2rem;}
+.lightbox-nav.prev{left:12px;top:50%;transform:translateY(-50%);}
+.lightbox-nav.next{right:12px;top:50%;transform:translateY(-50%);}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--navy);color:#f1f0eb;}
+.contact .eyebrow{color:var(--gold);}
+.contact h2{color:#fff;}
+.contact .lead{color:#cfd3e0;}
+.contact-list{list-style:none;padding:0;margin:0;}
+.contact-list li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--navy-dark);color:#c8ccd8;padding:26px 0;font-size:.85rem;}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.footer-note{color:var(--gold);}
+
+/* ---------- Responsive ---------- */
+@media (max-width:860px){
+  .main-nav{
+    position:absolute;top:100%;left:0;right:0;background:var(--navy);
+    flex-direction:column;padding:16px 24px;display:none;gap:14px;
+    border-bottom:3px solid var(--gold);
+  }
+  .main-nav.open{display:flex;}
+  .nav-toggle{display:flex;}
+  .stat-grid{grid-template-columns:repeat(2,1fr);}
+}
